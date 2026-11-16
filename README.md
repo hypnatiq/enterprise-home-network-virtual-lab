@@ -24,17 +24,14 @@ The virtual environment models the main roles I want in the physical build: Trus
 
 ### Planned physical hardware and what each part will do
 
-Exact new product models have not been selected yet. The current plan is organized by the role each device must fill:
+The first physical build plan uses four selected devices. They remain planned and unpurchased while I verify the household Internet handoff, exact hardware revisions, firmware compatibility, cabling, port capacity, retailer terms, and recovery plan.
 
-- **Router or firewall appliance:** provides the Internet edge, routes traffic between approved networks, applies firewall policy, and records the traffic needed for troubleshooting.
-- **Managed Ethernet switch:** carries the wired network, separates ports and VLANs, connects the three computers and infrastructure devices, and may enforce RADIUS-based access decisions if the selected model supports it.
-- **VLAN-aware wireless access point:** maps wireless devices and SSIDs to the correct network, keeps guest and IoT traffic separated, and may take part in certificate-based access control if the selected model supports it.
-- **Server or virtualization host:** runs the selected identity, DNS, policy, RADIUS, PXE, and management services in a form that can be backed up and recovered.
-- **Backup storage:** protects configuration exports, deployment files, project evidence, and the data needed to restore the environment after a failure.
-- **UPS coverage:** keeps the network and server devices stable during short power interruptions and gives them time to shut down safely during a longer outage.
-- **Direct wired Ethernet paths:** provide the reliable links needed for the server, switch, management work, and the first PXE deployment tests.
+- **TP-Link ER605 V2 router:** will provide the Internet edge, route approved traffic between networks, apply firewall policy, and record the information needed for troubleshooting.
+- **TP-Link JetStream SG2008P managed PoE switch:** will carry the wired network, separate ports and VLANs, power supported devices, and connect the computers and infrastructure equipment.
+- **TP-Link Omada OC300 controller:** will manage the Omada devices and provide the planned built-in RADIUS role. Authentication identities, VLAN replies, and access rules will still require configuration and testing.
+- **TP-Link Omada EAP610 wireless access point:** will map wireless devices and SSIDs to the correct network and keep guest and IoT traffic separated.
 
-The virtual lab is the current working environment. Purchasing and installing the physical equipment is the next phase after the products, budget, placement, recovery path, and compatibility requirements are reviewed.
+Server placement, backup storage, power protection, and final cabling remain part of the later physical plan. The virtual lab is the current working environment. Purchasing and installing the physical equipment comes after the remaining compatibility and recovery checks are complete.
 
 ## Lab-validated architecture
 
