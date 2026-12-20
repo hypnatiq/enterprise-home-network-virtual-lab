@@ -1,16 +1,12 @@
 # Enterprise Home Network Virtual Lab
 
-Current result: isolated virtual lab validated with sanitized public evidence
+I built an isolated Hyper-V lab to test my home network design before buying the hardware. I wanted to know which devices could sign in, what they could reach and how I could tell why a connection failed.
 
 ## Why I started this project
 
-I built this isolated Hyper-V lab as a working virtual version of the network I plan to implement in my home. It gives me a practical way to learn how identity, DNS, routing, segmentation, certificate-based access decisions, and deployment services work together while I continue acquiring the physical hardware.
+A failed DNS lookup gave me a good example. The rule allowing the request looked right, but I still had to check how the reply would get back to the client and whether the endpoint firewall allowed DNS traffic. I repeated the test and checked that the networks I wanted to keep separate were still blocked.
 
-I based the design on my three-computer home environment and the network roles I want to add around it. I defined the architecture, device roles, learning goals, isolation rules, evidence requirements, and stopping conditions. I reviewed the resulting configurations, failures, corrections, screenshots, hashes, and validation records before accepting each stage.
-
-I use AI to speed up research, documentation, testing, and project work while keeping validation and final decisions in my hands.
-
-The lab gives me hands-on practice with the same planning, configuration, troubleshooting, validation, and recovery work I will need when I translate the design to physical equipment.
+I based the lab on my three-computer home setup. I decided which devices belonged on each network, which services they needed and what I would test. I used AI to help with research, configuration and documentation. I reviewed the changes and checked the results before moving to the next step.
 
 ## What I built
 
@@ -20,7 +16,7 @@ Every lab switch uses Hyper-V Private networking. The environment does not conne
 
 ## How the lab connects to my planned home network
 
-The virtual environment models the main roles I want in the physical build: Trusted, IoT, Guest, Quarantine, Deployment, and Management networks. I use the lab to understand how the services and devices should work together before I purchase, install, and test the remaining hardware in my home.
+I modeled the Trusted, IoT, Guest, Quarantine, Deployment and Management networks I plan to use at home. I use the lab to understand how the services and devices should work together before I purchase, install, and test the remaining hardware in my home.
 
 ### Planned physical hardware and what each part will do
 
@@ -86,7 +82,7 @@ The current evidence supports the virtual architecture, guided implementation, t
 
 ## What failed and what I learned
 
-The project kept failed results instead of writing around them:
+I kept the failed tests so I could explain what changed when I ran them again.
 
 - A correct Deployment rule still failed until the return route and DNS-specific endpoint firewall coverage were reviewed together. This reinforced that routing must work in both directions.
 - The first diskless PXE attempt received no lease because DHCP authorization was incomplete. The service path passed only after that dependency was corrected and the original test was repeated.
@@ -97,7 +93,7 @@ These failures are part of the project because they show how I review a result, 
 
 ## How I review the evidence
 
-I keep each claim tied to a positive test, a denied or negative test when appropriate, and an explicit limit:
+For each test, I record what worked, what was blocked and what I still need to check.
 
 - Isolation checks cover private-switch type, physical binding, host access, and NAT exposure.
 - Segmentation checks cover an approved path and denied IoT, Guest, and Quarantine paths.
