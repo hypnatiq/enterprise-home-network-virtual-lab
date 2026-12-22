@@ -1,10 +1,10 @@
 # Enterprise Home Network Virtual Lab
 
-I built an isolated copy of my planned home network in Hyper-V before buying the hardware. I wanted to see which devices could sign in, what each one could reach and where to start looking when a connection failed.
+I built an isolated Hyper-V lab to test my home network design before buying hardware. I used Windows Server, OPNsense and FreeRADIUS to check which devices could sign in and which services they could reach.
+
+One DNS lookup failed even though the rule allowed the request. I checked the return route and the client’s firewall rules together. I then verified that approved requests worked and restricted networks stayed blocked.
 
 ## Why I started this project
-
-A failed DNS lookup gave me a good example. The rule allowing the request looked right, but I still had to check how the reply would get back to the client and whether the endpoint firewall allowed DNS traffic. I repeated the test and checked that the networks I wanted to keep separate were still blocked.
 
 I based the lab on my three-computer home setup. I decided which devices belonged on each network, which services they needed and what I would test. I used AI to help with research, configuration and documentation. I reviewed the changes and checked the results before moving to the next step.
 
