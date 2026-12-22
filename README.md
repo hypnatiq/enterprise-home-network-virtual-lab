@@ -1,6 +1,6 @@
 # Enterprise Home Network Virtual Lab
 
-I built an isolated Hyper-V lab to test my home network design before buying the hardware. I wanted to know which devices could sign in, what they could reach and how I could tell why a connection failed.
+I built an isolated copy of my planned home network in Hyper-V before buying the hardware. I wanted to see which devices could sign in, what each one could reach and where to start looking when a connection failed.
 
 ## Why I started this project
 
